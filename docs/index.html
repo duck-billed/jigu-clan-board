@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구 클랜 게시판</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="클래시 오브 클랜 지구 클랜의 관리 게시판입니다. 클랜전 현황과 남은 시간, 배치 순서별 1공·2공 결과, 불참·규칙 위반 표시, 리그전 분석, 클랜원 랭킹을 탭으로 봅니다. 흰 카드와 검은 탭 버튼, 보라빛 카운트다운 카드로 된 클랜 관리판입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f6;--card:#fff;--ink:#111114;--sub:#6e7079;--mute:#9a9ca4;--line:#ececf0;--chip:#f1f2f4;--black:#111114}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1024px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 110px}
+h1{font-size:21px;line-height:1.2;margin:0;font-weight:800}
+.meta{color:var(--sub);font-size:13px;margin:2px 0 0}
+h2{font-size:15.5px;margin:0;font-weight:700}
+h2 small{font-weight:400;color:var(--sub);font-size:13px;margin-left:3px}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #4a7cff;outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:26px;padding:4px;margin:18px 0 14px}
+.tabs button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:500;min-height:44px;border-radius:22px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--black);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:14px}
+.card{background:var(--card);border-radius:22px;padding:18px 16px}
+.card.rule{border:1.5px solid var(--black)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tog{border:0;background:var(--chip);border-radius:999px;padding:0 14px;min-height:44px;font-size:13.5px;font-weight:500;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.tog svg{width:14px;height:14px}
+ol.rules{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+ol.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);font-size:14px;line-height:1.45}
+ol.rules li>span{color:var(--sub);font-size:13px;text-align:center}
+.sch{border-radius:22px;padding:16px 18px 18px;color:#fff;background:radial-gradient(70% 120% at 100% 70%,#8a5cf0 0%,#5b3fd1 30%,rgba(40,30,120,0) 70%),radial-gradient(60% 80% at 75% 0%,rgba(70,60,160,.55),rgba(0,0,0,0) 70%),linear-gradient(100deg,#07070d 0%,#0f0f22 55%,#1c1748 100%)}
+.sch .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.sch .row i{font-style:normal;font-weight:400;color:#a9aab8;margin:0 3px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sch .pill{background:rgba(255,255,255,.16);color:#e9e7ff}
+.cd{font-size:clamp(34px,8vw,40px);font-weight:800;letter-spacing:.5px;line-height:1.1;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.cdl{color:#c9cad6;font-size:12.5px;margin:2px 0 14px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tl li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;color:#dcdce6}
+.tl li .d{width:14px;height:14px;border:1.5px solid #c9cad6;border-radius:50%}
+.tl li.on{color:#fff;font-weight:700}
+.tl li.on .d{border:0;display:grid;place-items:center}.tl li.on .d::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.tl li.done .d{background:#c9cad6}
+.tl li span:last-child{white-space:nowrap;color:#c9cad6;font-weight:400}.tl li.on span:last-child{color:#fff;font-weight:700}
+.p-wait{background:#fdeee2;color:#b4531a}
+.p-war{background:#e8f0ff;color:#2a5bd7}
+.p-free{background:#f1e9ff;color:#6b3fd1}
+.p-end{background:var(--chip);color:var(--sub)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 10px}
+.score div{background:var(--chip);border-radius:14px;padding:10px 12px}
+.score .us{background:#e8f0ea}
+.score .nm{display:block;font-size:12.5px;font-weight:700;color:var(--sub);overflow-wrap:anywhere}
+.score .us .nm{color:#4e7a5b}
+.score b{display:block;font-size:22px;font-weight:800;line-height:1.25}
+.score i{font-style:normal;color:var(--sub);font-size:12.5px}
+.small{font-size:12.5px;color:var(--sub);margin:0}
+details{margin-top:6px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:14px;font-weight:700}
+summary small{font-weight:400;color:var(--sub);font-size:12.5px;margin-left:5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"펼치기 ▾";font-size:12.5px;font-weight:500;color:var(--ink)}
+details[open] summary::after{content:"접기 ▴"}
+.al{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px;font-size:13px}
+.al li{display:flex;justify-content:space-between;gap:8px}
+.al .bad{color:#d33}
+.ab{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.ab li.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ab li.row b{display:block;font-size:15.5px}
+.ab li.row small{display:block;color:var(--sub);font-size:12.5px}
+.ab .rt{text-align:right;white-space:nowrap;font-size:13px;font-weight:700;display:grid;gap:4px;justify-items:end}
+.p-due{background:#fde6dc;color:#b4531a;font-size:12px}
+.ycard{background:#fff3d9;border:1px solid #f2d68f;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start}
+.ycard b{color:#8a4f00;font-size:15px}
+.ycard div{grid-column:1/-1;font-weight:700;font-size:13.5px;color:#2b2b2b}
+.ycard .pill{background:#f8dfa2;color:#8a5a00}
+.rcard{background:#fde8e6;border-color:#f3b7b0}.rcard b{color:#b3261e}.rcard .pill{background:#f6c3bd;color:#9b1c14}
+.ev{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.ev .t{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ev b{font-size:14px}
+.ev p{margin:2px 0 0;font-size:12.5px;color:var(--sub)}
+.ev p.k{color:var(--ink);font-size:13.5px}
+.ev .u{font-size:12.5px;color:var(--sub);text-decoration:underline;margin-top:6px;display:inline-block}
+.p-on{background:#e3f3e7;color:#1f7a3b}.p-off{background:var(--chip);color:var(--sub)}
+.off{display:flex;justify-content:center;gap:6px;background:var(--chip);border-radius:12px;padding:12px;margin-top:12px;font-size:13px;font-weight:700}
+.off span{font-weight:400;color:var(--sub)}
+.subl{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:8px 12px;font-size:13.5px;margin:12px 0 0}
+.subl dt{font-weight:700}.subl dd{margin:0;color:#333}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--chip);color:var(--sub);white-space:nowrap;vertical-align:2px}
+.tag.blk{background:var(--black);color:#fff;border-radius:999px;padding:1px 7px}
+.tag.g{background:#e3f3e7;color:#1f7a3b}
+.tag.o{background:#fdeee2;color:#b4531a}
+.tag.r{background:#fde8e6;color:#c0281f}
+.rhd{position:sticky;top:0;z-index:2;background:var(--bg);padding:2px 0 6px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.flt button{border:0;background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
+.flt button small{font-weight:400;color:var(--sub);margin-left:5px;font-size:13px}
+.flt button[aria-pressed=true]{background:var(--black);color:#fff}
+.flt button[aria-pressed=true] small{color:#d8d8de}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0}
+.list{list-style:none;background:var(--card);border-radius:22px;padding:8px 6px;margin:12px 0 0}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,236px) auto;gap:10px;align-items:center;padding:6px 8px 6px 16px}
+.mem .who{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:15px}
+.mem .no{width:22px;text-align:right;flex:none}
+.mem .nm{overflow-wrap:anywhere}
+.mem .nm .tag{margin-left:5px}
+.mem .why{display:block;font-size:12px;font-weight:400;color:#c0281f}
+.mem .why.o{color:#b4531a}
+.slots{display:grid;gap:6px}
+.slot{font-size:12px;font-weight:500;border-radius:8px;padding:3px 10px;background:var(--chip);color:#6e7079}
+.slot.gold{background:#fbeab0;color:#7a5600}
+.slot.silv{background:#e3e7ee;color:#46505e}
+.slot.v{box-shadow:inset 0 0 0 1.5px #d33}
+.btns{display:flex;gap:4px}
+.btns span{display:grid;place-items:center;width:48px;height:64px;border-radius:24px;background:var(--chip);color:var(--mute);font-size:12.5px;font-weight:500}
+.btns span.on{background:var(--black);color:#fff}
+.btns span.rv{background:#d33;color:#fff}
+@media(max-width:560px){.mem{grid-template-columns:minmax(0,1fr) auto;padding-left:10px}.mem .slots{grid-column:1/-1;grid-row:2}.btns{grid-row:1;grid-column:2}.btns span{height:44px;width:44px}}
+.fab{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(608px,calc(100% - 32px));min-height:50px;border:0;border-radius:26px;background:var(--black);color:#fff;font-size:15px;font-weight:700;display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer;z-index:5}
+.fab svg{width:18px;height:18px}
+.lg .chips{display:flex;gap:6px;flex-wrap:wrap}
+.lg .chips span{font-size:13.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.lab{font-size:12.5px;color:var(--sub);margin:14px 0 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:0;background:var(--chip);border-radius:999px;padding:0 14px;min-height:44px;font-size:13.5px;font-weight:700;cursor:pointer}
+.seg button small{font-weight:400;color:var(--sub);margin-left:4px}
+.seg button[aria-pressed=true]{background:var(--black);color:#fff}.seg button[aria-pressed=true] small{color:#d8d8de}
+.empty{text-align:center;color:var(--sub);padding:40px 12px 34px;font-size:13.5px}
+.wide{display:block;width:100%;border:0;background:var(--black);color:#fff;border-radius:16px;min-height:50px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:12px}
+.rk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.rk li{background:var(--card);border-radius:18px;padding:16px 18px 14px 14px;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 8px}
+.rk .n{font-weight:800;font-size:17px;text-align:center;padding-top:1px}
+.rk .who{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rk .who b{font-size:16px;margin-right:2px}
+.rk .tot{text-align:right;grid-row:1/3;grid-column:3}
+.rk .tot small{display:block;color:var(--sub);font-size:11.5px}
+.rk .tot b{font-size:23px;font-weight:800;line-height:1.15}
+.rk p{margin:0;font-size:12.5px;color:var(--sub);grid-column:2/4}
+.rk p.s{grid-column:2/3}
+.rk p.k{color:#2c2d33;margin-top:6px}
+.rk p.k+p.k{margin-top:2px;color:var(--ink)}
+.rk p.o{color:#b4531a;margin-top:2px}
+.rk li.cut{background:none;display:block;text-align:center;font-size:12.5px;color:var(--sub);border-top:1.5px dashed #b9bbc3;border-radius:0;padding:6px 0 0}
+@media(max-width:560px){.rk li{grid-template-columns:24px minmax(0,1fr) auto;padding-right:14px}.rk p,.rk p.s{grid-column:1/4}}
+.crit{display:grid;gap:9px;margin:12px 0 0;font-size:13px}
+.crit div{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:10px}
+.crit dt{font-weight:700}.crit dd{margin:0;color:var(--sub)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 id="ttl">지구(클오클) 게시판</h1><p class="meta" id="sub"></p></header>
+<nav class="tabs" role="tablist" aria-label="관리판 탭">
+<button role="tab" id="t-war" data-v="war">⚔️ 클랜전</button>
+<button role="tab" id="t-league" data-v="league">🎯 리그전 분석</button>
+<button role="tab" id="t-ranking" data-v="ranking">🏆 클랜원 랭킹</button>
+</nav>
+
+<section id="v-war" hidden>
+<div class="grid">
+<aside class="col">
+<section class="card rule"><div class="hd"><h2>📢 클랜 공지 · 필독 규칙<small id="rc"></small></h2><button class="tog" id="rt" aria-expanded="true">접기</button></div><ol class="rules" id="rules"></ol></section>
+<section class="sch" id="sch" aria-label="클랜전 일정"></section>
+<section class="card" id="stat"></section>
+<section class="card" id="absent"></section>
+<section class="card"><div class="hd"><h2>12월 업데이트·이벤트<small id="evc"></small></h2><button class="tog" id="et" aria-expanded="false">펼치기</button></div><ul class="ev" id="ev" hidden></ul><p class="small" id="evn" hidden style="margin-top:12px">기간은 KST 기준 · 슈퍼셀 공식 블로그 확인 내용</p><div class="off">공식 공지 전체 보기 <span>supercell.com</span></div></section>
+<section class="card"><div class="hd"><h2>부캐 명단<small id="sc"></small></h2><button class="tog" id="st" aria-expanded="false">펼치기</button></div><dl class="subl" id="subs" hidden></dl></section>
+</aside>
+<section aria-label="클랜원">
+<div class="rhd"><h2 id="mc">클랜원</h2><div class="flt" id="mf" role="group" aria-label="클랜원 필터"></div></div>
+<p class="note">1공(위)·2공(아래) — 완파 금색 · 미완파 은색 · 대기 회색 · 불참·위반 표시는 채팅으로 요청하면 반영 (버튼은 표시용)</p>
+<p class="note">0공 = 사전 불참을 뺀 미공격자 · 정상 = 불참·위반 없이 1회 이상 공격</p>
+<p class="note" id="mn"></p>
+<ul class="list" id="ml"></ul>
+</section>
+</div>
+</section>
+
+<section id="v-league" hidden class="lg">
+<h2>🎯 리그전 분석<small>리그전 대기 중</small></h2>
+<p class="note" style="margin-top:4px">현재 리그전 진행 기간이 아닙니다 · 매달 초 리그전이 열리면 상대 팀별 난이도 분석이 이곳에 채워집니다.</p>
+<div class="card" style="margin-top:10px">
+<div class="chips"><span class="p-on">수월 0곳</span><span class="p-off" style="color:var(--ink)">비슷 0곳</span><span class="tag r" style="font-size:13.5px;padding:4px 10px;border-radius:999px">어려움 0곳</span></div>
+<p class="lab">비교 기준</p>
+<div class="seg" id="lb"><button aria-pressed="true">리그전 15인</button><button aria-pressed="false">리그전 30인</button></div>
+<p class="lab">난이도 필터</p>
+<div class="seg" id="lf"><button aria-pressed="true">전체<small>0</small></button><button aria-pressed="false">수월<small>0</small></button><button aria-pressed="false">비슷<small>0</small></button><button aria-pressed="false">어려움<small>0</small></button></div>
+</div>
+<p class="note" style="margin-top:14px">리그전 전용 분석 — 클랜원 랭킹 상위 15인/30인(부캐 제외)과 상대 1~N번을 1:1 비교합니다.</p>
+<p class="empty">지금은 리그전 기간이 아니라 비워 두었어요. 리그전이 시작되면 상대 클랜 태그를 보내 주세요!</p>
+<button class="wide" id="lreq">리그전 상대 분석 요청</button>
+<p class="note" id="lmsg">리그전 상대 클랜 태그를 보내 주시면 그 클랜 로스터와 공격 기록으로 갈아끼워 다시 계산합니다.</p>
+</section>
+
+<section id="v-ranking" hidden>
+<h2>🏆 클랜원 랭킹<small id="rkc"></small></h2>
+<p class="note" style="margin:4px 0 2px" id="rk1"></p>
+<p class="note" style="margin:8px 0" id="rk2"></p>
+<div class="flt" id="rf" role="group" aria-label="클랜원 랭킹 필터"></div>
+<ol class="rk" id="rk"></ol>
+<section class="card" style="margin-top:14px">
+<h2 style="font-size:14.5px">산출 기준 (100점 만점)</h2>
+<dl class="crit">
+<div><dt>홀 비중</dt><dd>모든 항목에 TH ÷ 19 적용 (TH 19 = ×1.00 · TH 17 = ×0.89 · TH 15 = ×0.79)</dd></div>
+<div><dt>마을회관 30</dt><dd>TH ÷ 19 × 30 (소수점 1자리)</dd></div>
+<div><dt>방어타워 30</dt><dd>마을 사진 기준으로 방타 평가 0~30 (해당 홀 기준 완성도 · 장벽 제외 · 공개 API에 방타 레벨이 없어 방타 캡처를 보고 산정) → 총점에는 평가값 × TH ÷ 19 · 미평가 시 0점</dd></div>
+<div><dt>영웅·유닛 30</dt><dd>TH ÷ 19 × Army 진행률 ÷ 100 × 30 (Clash Insight TH 상한 기준: 영웅·펫·장비·병력·시즈·마법)</dd></div>
+<div><dt>경쟁전 10</dt><dd>현재 트로피 ÷ 6,000 × 6 + 최고 트로피 ÷ 6,000 × 4 (각 6,000 상한)</dd></div>
+<div><dt>자동 70점</dt><dd>마을회관 + 영웅·유닛 + 경쟁전 합계</dd></div>
+<div><dt>최종 총점</dt><dd>자동 70점 + 방어타워 반영 점수 (평가값 × TH ÷ 19)</dd></div>
+<div><dt>오버홀 주의</dt><dd>Army 65% 미만 · 같은 TH 평균보다 10%p 이상 낮음 · 방타 평가 15점 미만</dd></div>
+<div><dt>리그전 컷</dt><dd>상위 15인 구분선 · TOP15 배지 · 불참 명단 인원은 불참 배지</dd></div>
+</dl>
+<p class="small" style="margin-top:12px" id="src"></p>
+</section>
+</section>
+</div>
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>규칙 위반 · 0공 현황 새로 확인</button>
+
+<script id="data" type="application/json">{"built": "20261223T071213.000Z", "title": "지구(클오클) 게시판", "clanTag": "#2CGCP0L8V", "memberCount": 48, "war": {"state": "preparation", "teamSize": 40, "apm": 2, "start": "20261223T074619.000Z", "end": "20261224T074619.000Z", "us": {"name": "지구", "stars": 0, "pct": 0.0, "attacks": 0}, "them": {"name": "بدخشان کلن", "stars": 0, "pct": 0.0, "attacks": 0}, "roster": [{"pos": 1, "name": "달팽이", "th": 19, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 2, "name": "모구리", "th": 18, "role": "공동 대표", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 3, "name": "중기", "th": 18, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 4, "name": "오리너구리", "th": 17, "role": "대표", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 5, "name": "슈퍼짱짱볼펜", "th": 18, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 6, "name": "보름지구", "th": 16, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 7, "name": "벌꿀오소리", "th": 16, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 8, "name": "guipokYK", "th": 16, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 9, "name": "개미", "th": 16, "role": "공동 대표", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 10, "name": "수자매아빠", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 11, "name": "개미2", "th": 15, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 12, "name": "[독도]blackpink❤️", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 13, "name": "예절이", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 14, "name": "성영하", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 15, "name": "한국신", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 16, "name": "asdfghjkl", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 17, "name": "백호납시오", "th": 14, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 18, "name": "[독도]최강기아❤️❤️", "th": 14, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 19, "name": "개미3", "th": 14, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 20, "name": "SooNa", "th": 14, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 21, "name": "운빨전사", "th": 14, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 22, "name": "희성", "th": 14, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 23, "name": "GT", "th": 15, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 24, "name": "BLACK", "th": 13, "role": "장로", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 25, "name": "초록개구리", "th": 13, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 26, "name": "송굥;)", "th": 14, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 27, "name": "wow", "th": 13, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 28, "name": "[K.Z]핑클", "th": 13, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 29, "name": "와호", "th": 13, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 30, "name": "클라우드", "th": 14, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 31, "name": "이터컨", "th": 13, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 32, "name": "필조", "th": 13, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 33, "name": "Nicks", "th": 13, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 34, "name": "「인천」구리", "th": 12, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 35, "name": "칸예웨스트", "th": 12, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 36, "name": "개미4", "th": 12, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 37, "name": "Ellis", "th": 13, "role": "일반", "sub": false, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 38, "name": "guipokYG", "th": 11, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 39, "name": "슈퍼짱짱샤프", "th": 11, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}, {"pos": 40, "name": "빨간개구리", "th": 10, "role": "일반", "sub": true, "pre": false, "preReason": null, "attacks": [], "viol": []}], "ourAttacks": [], "oppAttacks": []}, "rules": ["클랜전은 <b>월·수·금, 전원 참여<\/b>", "<b>동번호 우선공격<\/b> (클랜전·리그전)", "남은 2차 공격은 <b>미완파 번호<\/b> 또는 <b>종료 8시간 전 자유공격<\/b>에", "영웅강화·개인사정은 미리 공유하면 <b>최대 7일 제외<\/b>", "리그전도 동일 — 상호합의로 번호 변경 시 <b>사전 공유 필수<\/b>", "캐피탈은 금요일 진행 — <b>지정된 곳 먼저<\/b> 골드 투입", "캐피탈·클랜게임 비매너, 3일 미접속, <b>2연속 클랜전/리그전 불참<\/b> 시 퇴출", "리그전 15/30명 매칭 시 <b>저홀·과한 오버홀 우선 제외<\/b>", "제외돼도 <b>후보군에 포함<\/b> — 불참 시 사다리·투표로 교체", "리그전 보너스 메달은 <b>별 개수·파괴율<\/b> 기준 1위부터 순차 배분"], "excluded": [{"name": "김태중", "tag": "#9LLJQU9C8", "reason": "군입대 · 클전·리그전 불가", "until": "복귀 시"}, {"name": "개구리", "tag": "#G0GJ2QQ2C", "reason": "달팽이님 요청 (부계정)", "until": "해제 시"}, {"name": "올챙이", "tag": "#GUU2RUYGY", "reason": "달팽이님 요청 (부계정)", "until": "해제 시"}], "subsList": [{"main": "개미", "subs": ["개미2", "개미3", "개미4"]}, {"main": "오리너구리", "mainBadge": "대표", "subs": ["초록개구리", "빨간개구리", "파란개구리"]}, {"main": "모구리", "subs": ["베짱이"]}, {"main": "김태중", "subs": ["김태중부계정"]}, {"main": "달팽이", "subs": ["개구리", "달팽이(16홀)"]}, {"main": "blackpink", "subs": ["최강기아", "핑클"]}, {"main": "한국신", "subs": ["한국신2"]}, {"main": "슈퍼짱짱볼펜", "subs": ["슈퍼짱짱샤프"]}, {"main": "guipokYK", "subs": ["guipokYG"]}], "events": [{"name": "The Winter Hunt 시즌", "start": "2026-12-01", "end": "2027-01-01", "desc": "겨울 시즌 패스·스킨·클라시마스 트리"}, {"name": "Craft Event", "start": "2026-12-01", "end": "2026-12-22T17:00", "range": "~12/22 17:00 KST 마감", "desc": "무료 트랙 4,500점 달성 시 바바리안 킹 전설 장비 <b>Blizzard Axe<\/b> 획득"}, {"name": "12월 클랜 게임", "start": "2026-12-22", "end": "2026-12-28"}, {"name": "Controllable Hunt Challenge", "start": "2026-12-23", "end": "2027-01-01"}, {"name": "Mass Troops [Mega C.O.O.K.I.E]", "start": "2026-12-28", "end": "2026-12-29"}, {"name": "TH19 연구소 업데이트", "start": "2026-12-07", "end": "2026-12-07", "range": "12/7 공식 안내", "fixed": "공식 안내"}], "history": [{"label": "12월 22일 클랜전", "absent": ["모구리", "동네형", "wow", "와호", "이터컨", "칸예웨스트"], "estimated": false}], "red": [], "ranking": [{"name": "달팽이", "role": "일반", "th": 19, "army": 88, "maxed": "65/131", "sub": {"영웅": 95, "펫": 89, "장비": 83, "병력": 88, "시즈": 98, "마법": 94}, "league": "일렉트로 1", "tr": 284, "best": 5877, "note": null, "bt": 28.5, "btw": 28.5, "town": 30.0, "unit": 26.4, "comp": 4.2, "auto": 60.6, "total": 89.1, "inClan": true, "absent": false, "over": [], "rank": 1, "top": true}, {"name": "모구리", "role": "공동 대표", "th": 18, "army": 70, "maxed": "15/122", "sub": {"영웅": 86, "펫": 57, "장비": 66, "병력": 65, "시즈": 60, "마법": 68}, "league": "드래곤 1", "tr": 84, "best": 4490, "note": null, "bt": 28, "btw": 26.5, "town": 28.4, "unit": 19.9, "comp": 3.1, "auto": 51.4, "total": 77.9, "inClan": true, "absent": false, "over": [], "rank": 2, "top": true}, {"name": "중기", "role": "일반", "th": 18, "army": 66, "maxed": "22/119", "sub": {"영웅": 83, "펫": 63, "장비": 54, "병력": 75, "시즈": 73, "마법": 66}, "league": "타이탄 2", "tr": 0, "best": 3204, "note": null, "bt": 27.5, "btw": 26.1, "town": 28.4, "unit": 18.8, "comp": 2.1, "auto": 49.3, "total": 75.4, "inClan": true, "absent": false, "over": [], "rank": 3, "top": true}, {"name": "오리너구리", "role": "대표", "th": 17, "army": 70, "maxed": "39/125", "sub": {"영웅": 91, "펫": 57, "장비": 57, "병력": 81, "시즈": 82, "마법": 83}, "league": "일렉트로 2", "tr": 0, "best": 3257, "note": null, "bt": 25, "btw": 22.4, "town": 26.8, "unit": 18.8, "comp": 2.2, "auto": 47.8, "total": 70.2, "inClan": true, "absent": false, "over": [], "rank": 4, "top": true}, {"name": "벌꿀오소리", "role": "일반", "th": 16, "army": 75, "maxed": "30/120", "sub": {"영웅": 92, "펫": 71, "장비": 63, "병력": 85, "시즈": 81, "마법": 87}, "league": "타이탄 3", "tr": 0, "best": 5005, "note": null, "bt": 25, "btw": 21.1, "town": 25.3, "unit": 18.9, "comp": 3.3, "auto": 47.5, "total": 68.6, "inClan": true, "absent": false, "over": [], "rank": 5, "top": true}, {"name": "guipokYK", "role": "일반", "th": 16, "army": 70, "maxed": "26/110", "sub": {"영웅": 97, "펫": 53, "장비": 54, "병력": 85, "시즈": 85, "마법": 82}, "league": "타이탄 1", "tr": 63, "best": 698, "note": null, "bt": 24.5, "btw": 20.6, "town": 25.3, "unit": 17.7, "comp": 0.5, "auto": 43.5, "total": 64.1, "inClan": true, "absent": false, "over": [], "rank": 6, "top": true}, {"name": "개미", "role": "공동 대표", "th": 16, "army": 66, "maxed": "20/114", "sub": {"영웅": 91, "펫": 43, "장비": 54, "병력": 66, "시즈": 70, "마법": 73}, "league": "페카 2", "tr": 0, "best": 2931, "note": null, "bt": 23.5, "btw": 19.8, "town": 25.3, "unit": 16.7, "comp": 2.0, "auto": 44.0, "total": 63.8, "inClan": true, "absent": false, "over": [], "rank": 7, "top": true}, {"name": "보름지구", "role": "일반", "th": 16, "army": 64, "maxed": "27/113", "sub": {"영웅": 95, "펫": 50, "장비": 48, "병력": 67, "시즈": 54, "마법": 75}, "league": "드래곤 3", "tr": 433, "best": 473, "note": null, "bt": 24.5, "btw": 20.6, "town": 25.3, "unit": 16.2, "comp": 0.7, "auto": 42.2, "total": 62.8, "inClan": true, "absent": false, "over": ["Army 64% (65% 미만)"], "rank": 8, "top": true}, {"name": "백호납시오", "role": "일반", "th": 14, "army": 77, "maxed": "42/92", "sub": {"영웅": 99, "펫": 73, "장비": 59, "병력": 91, "시즈": 79, "마법": 86}, "league": "골렘 2", "tr": 432, "best": 2699, "note": null, "bt": 27.5, "btw": 20.3, "town": 22.1, "unit": 17.0, "comp": 2.2, "auto": 41.3, "total": 61.6, "inClan": true, "absent": false, "over": [], "rank": 9, "top": true}, {"name": "수자매아빠", "role": "일반", "th": 15, "army": 70, "maxed": "29/107", "sub": {"영웅": 97, "펫": 57, "장비": 56, "병력": 71, "시즈": 84, "마법": 78}, "league": "드래곤 3", "tr": 0, "best": 495, "note": null, "bt": 26.5, "btw": 20.9, "town": 23.7, "unit": 16.6, "comp": 0.3, "auto": 40.6, "total": 61.5, "inClan": true, "absent": false, "over": [], "rank": 10, "top": true}, {"name": "[독도]blackpink❤️", "role": "일반", "th": 15, "army": 64, "maxed": "19/97", "sub": {"영웅": 72, "펫": 40, "장비": 51, "병력": 87, "시즈": 74, "마법": 90}, "league": "페카 3", "tr": 21, "best": 3345, "note": "단톡 Blackpink", "bt": 24, "btw": 18.9, "town": 23.7, "unit": 15.2, "comp": 2.3, "auto": 41.2, "total": 60.1, "inClan": true, "absent": false, "over": ["Army 64% (65% 미만)"], "rank": 11, "top": true}, {"name": "운빨전사", "role": "일반", "th": 14, "army": 70, "maxed": "29/89", "sub": {"영웅": 63, "펫": 65, "장비": 67, "병력": 85, "시즈": 71, "마법": 87}, "league": "페카 2", "tr": 8, "best": 2036, "note": null, "bt": 27.5, "btw": 20.3, "town": 22.1, "unit": 15.5, "comp": 1.4, "auto": 39.0, "total": 59.3, "inClan": true, "absent": false, "over": [], "rank": 12, "top": true}, {"name": "성영하", "role": "일반", "th": 15, "army": 60, "maxed": "13/107", "sub": {"영웅": 88, "펫": 39, "장비": 51, "병력": 60, "시즈": 48, "마법": 65}, "league": "골렘 1", "tr": 112, "best": 518, "note": null, "bt": 24, "btw": 18.9, "town": 23.7, "unit": 14.2, "comp": 0.5, "auto": 38.4, "total": 57.3, "inClan": true, "absent": false, "over": ["Army 60% (65% 미만)"], "rank": 13, "top": true}, {"name": "한국신", "role": "일반", "th": 15, "army": 63, "maxed": "11/98", "sub": {"영웅": 72, "펫": 35, "장비": 52, "병력": 84, "시즈": 59, "마법": 77}, "league": "골렘 2", "tr": 26, "best": 1899, "note": null, "bt": 21.5, "btw": 17.0, "town": 23.7, "unit": 14.9, "comp": 1.3, "auto": 39.9, "total": 56.9, "inClan": true, "absent": false, "over": ["Army 63% (65% 미만)"], "rank": 14, "top": true}, {"name": "예절이", "role": "일반", "th": 15, "army": 58, "maxed": "19/105", "sub": {"영웅": 80, "펫": 24, "장비": 43, "병력": 76, "시즈": 52, "마법": 83}, "league": "타이탄 3", "tr": 0, "best": 2453, "note": null, "bt": 22, "btw": 17.4, "town": 23.7, "unit": 13.7, "comp": 1.6, "auto": 39.0, "total": 56.4, "inClan": true, "absent": false, "over": ["Army 58% (65% 미만)"], "rank": 15, "top": true}, {"name": "김태중", "role": "일반", "th": 14, "army": 60, "maxed": "26/90", "sub": {"영웅": 72, "펫": 25, "장비": 42, "병력": 86, "시즈": 67, "마법": 95}, "league": "발키리 1", "tr": 52, "best": 2318, "note": null, "bt": 26, "btw": 19.2, "town": 22.1, "unit": 13.3, "comp": 1.6, "auto": 37.0, "total": 56.2, "inClan": true, "absent": true, "over": ["Army 60% (65% 미만)"], "rank": 16, "top": false}, {"name": "BLACK", "role": "장로", "th": 13, "army": 74, "maxed": "42/89", "sub": {"영웅": 100, "장비": 57, "병력": 85, "시즈": 55, "마법": 86}, "league": "", "tr": 0, "best": 240, "note": null, "bt": 28.5, "btw": 19.5, "town": 20.5, "unit": 15.2, "comp": 0.2, "auto": 35.9, "total": 55.4, "inClan": true, "absent": false, "over": [], "rank": 17, "top": false}, {"name": "희성", "role": "일반", "th": 14, "army": 60, "maxed": "18/95", "sub": {"영웅": 66, "펫": 35, "장비": 51, "병력": 80, "시즈": 71, "마법": 70}, "league": "마녀 3", "tr": 0, "best": 1184, "note": null, "bt": 25, "btw": 18.4, "town": 22.1, "unit": 13.3, "comp": 0.8, "auto": 36.2, "total": 54.6, "inClan": true, "absent": false, "over": ["Army 60% (65% 미만)"], "rank": 18, "top": false}, {"name": "슈퍼짱짱볼펜", "role": "일반", "th": 18, "army": 50, "maxed": "2/97", "sub": {"영웅": 24, "펫": 59, "장비": 65, "병력": 56, "시즈": 60, "마법": 54}, "league": "타이탄 1", "tr": 44, "best": 530, "note": null, "bt": 11.5, "btw": 10.9, "town": 28.4, "unit": 14.2, "comp": 0.4, "auto": 43.0, "total": 53.9, "inClan": true, "absent": false, "over": ["Army 50% (65% 미만)", "같은 TH 평균 62%보다 12%p 낮음", "방타 평가 11.5점 (15점 미만)"], "rank": 19, "top": false}, {"name": "「인천」구리", "role": "일반", "th": 12, "army": 85, "maxed": "47/68", "sub": {"영웅": 100, "장비": 70, "병력": 91, "시즈": 100, "마법": 100}, "league": "위자드 3", "tr": 0, "best": 2534, "note": "단톡 (인천)구리", "bt": 26, "btw": 16.4, "town": 18.9, "unit": 16.1, "comp": 1.7, "auto": 36.7, "total": 53.1, "inClan": true, "absent": false, "over": [], "rank": 20, "top": false}, {"name": "필조", "role": "일반", "th": 13, "army": 68, "maxed": "25/78", "sub": {"영웅": 84, "장비": 58, "병력": 70, "시즈": 25, "마법": 68}, "league": "마녀 3", "tr": 0, "best": 2251, "note": "단톡 pilzo1/19/x2", "bt": 19.5, "btw": 13.3, "town": 20.5, "unit": 14.0, "comp": 1.5, "auto": 36.0, "total": 49.3, "inClan": true, "absent": false, "over": [], "rank": 21, "top": false}, {"name": "Nicks", "role": "일반", "th": 13, "army": 58, "maxed": "23/79", "sub": {"영웅": 56, "장비": 57, "병력": 60, "시즈": 75, "마법": 65}, "league": "마녀 1", "tr": 0, "best": 427, "note": null, "bt": 19, "btw": 13.0, "town": 20.5, "unit": 11.9, "comp": 0.3, "auto": 32.7, "total": 45.7, "inClan": true, "absent": false, "over": ["Army 58% (65% 미만)"], "rank": 22, "top": false}, {"name": "클라우드", "role": "일반", "th": 14, "army": 46, "maxed": "2/72", "sub": {"영웅": 56, "펫": 15, "장비": 33, "병력": 62, "시즈": 50, "마법": 65}, "league": "발키리 2", "tr": 0, "best": 388, "note": null, "bt": 12, "btw": 8.8, "town": 22.1, "unit": 10.2, "comp": 0.3, "auto": 32.6, "total": 41.4, "inClan": true, "absent": false, "over": ["Army 46% (65% 미만)", "같은 TH 평균 63%보다 17%p 낮음", "방타 평가 12점 (15점 미만)"], "rank": 23, "top": false}], "rankingAsOf": "2026-12-21"}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pt=s=>s?new Date(s.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2}).*$/,'$1-$2-$3T$4:$5:$6Z')):null;
+const kp=(d,o)=>new Intl.DateTimeFormat('ko-KR',Object.assign({timeZone:'Asia/Seoul',hourCycle:'h23'},o)).formatToParts(d).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const dot=d=>{const k=kp(d,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});return `${k.month}.${k.day} ${k.hour}:${k.minute}`};
+const sl=d=>{const k=kp(d,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});return `${k.month}/${k.day} ${k.hour}:${k.minute}`};
+const nf=n=>Number(n||0).toLocaleString('ko-KR');
+const f1=n=>Number(n).toFixed(1);
+const st=(n)=>'★'.repeat(n)+'☆'.repeat(3-n);
+const chev=up=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${up?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg>`;
+const W=D.war,start=pt(W.start),end=pt(W.end),free=end?new Date(end-8*3600e3):null;
+const us=W.us.name||'지구',them=W.them.name||'상대',total=W.teamSize*W.apm,built=pt(D.built);
+
+$('ttl').textContent=D.title;
+$('sub').textContent=`${us} ${D.clanTag} · vs ${them} · ${W.teamSize}v${W.teamSize}`;
+
+const views=['war','league','ranking'];
+function show(v){if(!views.includes(v))v='war';views.forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)})}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+function tog(btn,ids){const set=o=>{btn.setAttribute('aria-expanded',o);btn.innerHTML=(o?'접기':'펼치기')+chev(o);ids.forEach(i=>$(i).hidden=!o)};set(btn.getAttribute('aria-expanded')==='true');btn.addEventListener('click',()=>set(btn.getAttribute('aria-expanded')!=='true'))}
+tog($('rt'),['rules']);tog($('et'),['ev','evn']);tog($('st'),['subs']);
+
+$('rc').textContent=`${D.rules.length}개`;
+$('rules').innerHTML=D.rules.map((r,i)=>`<li><span>${i+1}</span><div>${r}</div></li>`).join('');
+
+function phase(now){if(W.state==='warEnded'||(end&&now>=end))return'ended';if(W.state==='preparation'||(start&&now<start))return'prep';if(free&&now>=free)return'free';return'war'}
+const PL={prep:'클랜전 전',war:'클랜전 중',free:'자유공격 중',ended:'클랜전 종료'};
+const PC={prep:'p-wait',war:'p-war',free:'p-free',ended:'p-end'};
+
+function sch(){
+ const now=new Date(),p=phase(now);
+ const tgt={prep:start,war:free,free:end}[p];
+ const lbl={prep:'후 클랜전 시작',war:'후 자유공격 시작',free:'후 클랜전 종료',ended:'클랜전 종료'}[p];
+ let cd='00:00:00';
+ if(tgt){const s=Math.max(0,Math.floor((tgt-now)/1000));cd=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+ const idx={prep:0,war:1,free:2,ended:3}[p];
+ const tl=[['클랜전 시작',start?dot(start):'-'],['동번호 우선공격 (종료 8시간 전까지)','진행 규칙'],['자유공격 시작 (종료 8시간 전)',free?dot(free):'-'],['클랜전 종료',end?dot(end):'-']];
+ $('sch').innerHTML=`<div class="row"><span>${E(us)}<i>vs</i>${E(them)}</span><span class="pill">${PL[p]}</span></div><p class="cd">${p==='ended'?'종료':cd}</p><p class="cdl">${p==='ended'?(end?dot(end)+' 종료':''):lbl}</p><ul class="tl">${tl.map((t,i)=>`<li class="${i===idx?'on':i<idx?'done':''}"><span class="d"></span><span>${t[0]}</span><span>${t[1]}</span></li>`).join('')}</ul>`;
+}
+sch();setInterval(sch,1000);
+
+const R=W.roster;
+const isViol=m=>m.viol.length>0;
+const isZero=m=>!m.sub&&!m.pre&&m.attacks.length===0;
+const isOk=m=>!m.sub&&!m.pre&&!isViol(m)&&m.attacks.length>0;
+{
+ const p=phase(new Date());
+ const zero=R.filter(isZero).length,pre=R.filter(m=>!m.sub&&m.pre).length;
+ const row=a=>`<li><span>${a.order}. ${a.from}번 ${E(a.fromName)} → ${a.pos??'?'}번</span><span class="${a.viol?'bad':''}">${st(a.stars)} ${a.pct}%</span></li>`;
+ $('stat').innerHTML=`<div class="hd"><h2>클랜전 현황<small>${W.teamSize}v${W.teamSize} · ${total}공</small></h2><span class="pill ${PC[p]}">${PL[p]}</span></div>
+ <div class="score"><div class="us"><span class="nm">${E(us)} (우리)</span><b>${W.us.stars}별</b><i>${W.us.attacks}/${total}공 · ${Number(W.us.pct).toFixed(2)}%</i></div><div><span class="nm">${E(them)}</span><b>${W.them.stars}별</b><i>${W.them.attacks}/${total}공 · ${Number(W.them.pct).toFixed(2)}%</i></div></div>
+ <p class="small">종료 ${end?sl(end):'-'} KST · 0공 ${zero}명 (본캐 기준 · 사전 불참 제외 · 불참 ${pre}명) · ${sl(built)} 조회</p>
+ <details><summary><span>우리 공격<small>${W.ourAttacks.length}건 · ${W.ourAttacks.length}공</small></span></summary><ul class="al">${W.ourAttacks.map(row).join('')||'<li>아직 공격이 없어요</li>'}</ul></details>
+ <details><summary><span>상대 공격<small>${W.oppAttacks.length}건 · ${W.oppAttacks.length}공</small></span></summary><ul class="al">${W.oppAttacks.map(a=>`<li><span>${a.order}. ${a.from}번 → 우리 ${a.pos??'?'}번 ${E(a.posName)}</span><span>${st(a.stars)} ${a.pct}%</span></li>`).join('')||'<li>아직 공격이 없어요</li>'}</ul></details>`;
+}
+
+{
+ const h=D.history[D.history.length-1],it=[];
+ if(D.red.length)it.push(`<li class="ycard rcard"><b>🟥 2연속 클랜전 미참여</b><span class="pill">레드카드 · ${D.red.length}명</span><div>${D.red.map(E).join(' · ')}</div></li>`);
+ if(h&&h.absent.length)it.push(`<li class="ycard"><b>🟨 ${E(h.label)} 미참여자</b><span class="pill">옐로카드 · ${h.absent.length}명</span><div>${h.absent.map(E).join(' · ')}</div></li>`);
+ D.excluded.forEach(e=>it.push(`<li class="row"><div><b>${E(e.name)}</b><small>${E(e.reason)}</small></div><div class="rt">${E(e.until)}<span class="pill p-due">기한 미정</span></div></li>`));
+ $('absent').innerHTML=`<h2>클랜전 불참·제외 명단<small>${it.length}명</small></h2><ul class="ab">${it.join('')}</ul>`;
+}
+
+{
+ const now=new Date();
+ const dd=s=>new Date((s.length>10?s:s+'T23:59')+':00+09:00'),ds=s=>new Date((s.length>10?s:s+'T00:00')+':00+09:00');
+ const sh=s=>{const k=kp(ds(s),{month:'numeric',day:'numeric'});return `${k.month}/${k.day}`};
+ $('evc').textContent=`${D.events.length}개`;
+ $('ev').innerHTML=D.events.map(e=>{let s,c='p-off';if(e.fixed)s=e.fixed;else if(now>dd(e.end))s='종료';else if(now>=ds(e.start)){s='진행 중';c='p-on'}else s='D-'+Math.ceil((ds(e.start)-now)/864e5);
+  return `<li><div class="t"><b>${E(e.name)}</b><span class="pill ${c}">${s}</span></div><p>${E(e.range||(sh(e.start)+' ~ '+sh(e.end)))}</p>${e.desc?`<p class="k">${e.desc}</p>`:''}</li>`}).join('');
+ const n=D.subsList.reduce((a,s)=>a+s.subs.length,0);
+ $('sc').textContent=`${D.subsList.length}팀 · 부캐 ${n}개`;
+ $('subs').innerHTML=D.subsList.map(s=>`<dt>${E(s.main)}${s.mainBadge?` <span class="tag blk">${E(s.mainBadge)}</span>`:''}</dt><dd>${s.subs.map(E).join(' · ')}</dd>`).join('');
+}
+
+{
+ $('mc').innerHTML=`클랜원<small>${D.memberCount}명</small>`;
+ $('mn').textContent=`전체 ${R.length}명(부캐 ${R.filter(m=>m.sub).length}개 포함) 기준 · 종료 후 미참여 정산 시에만 부캐 제외`;
+ const F=[['all','전체',()=>true],['zero','0공',isZero],['pre','불참',m=>!m.sub&&m.pre],['viol','위반',isViol],['ok','정상',isOk]];
+ let cur='all';try{cur=sessionStorage.getItem('mf')||'all'}catch(e){}
+ const slot=(m,i)=>{const a=m.attacks[i];if(!a)return `<div class="slot">${i+1}. 대기</div>`;return `<div class="slot ${a.stars===3?'gold':'silv'}${a.viol?' v':''}">${i+1}. ${a.pos??'?'}번 ${st(a.stars)} ${a.pct}%</div>`};
+ function draw(){
+  $('mf').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}<small>${R.filter(f[2]).length}</small></button>`).join('');
+  const L=R.filter(F.find(f=>f[0]===cur)[2]);
+  $('ml').innerHTML=L.map(m=>`<li class="mem"><div class="who"><span class="no">${m.pos}</span><span class="nm">${E(m.name)}${m.role==='대표'?'<span class="tag blk">대표</span>':''}${m.sub?'<span class="tag">부캐</span>':''}${m.viol.map(v=>`<span class="why">${E(v)}</span>`).join('')}${m.pre&&m.preReason?`<span class="why o">${E(m.preReason)}</span>`:''}</span></div><div class="slots">${Array.from({length:W.apm},(_,i)=>slot(m,i)).join('')}</div><div class="btns"><span class="${m.pre?'on':''}">불참</span><span class="${isViol(m)?'rv':''}">위반</span></div></li>`).join('')||'<li class="empty">해당하는 클랜원이 없어요</li>';
+ }
+ $('mf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{sessionStorage.setItem('mf',cur)}catch(x){}draw()});
+ draw();
+}
+
+['lb','lf'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('lreq').addEventListener('click',()=>{$('lmsg').textContent='채팅으로 리그전 상대 클랜 태그(#...)를 보내 주세요. 그 클랜 로스터와 공격 기록으로 갈아끼워 다시 계산합니다.'});
+$('fab').addEventListener('click',()=>location.reload());
+
+{
+ const K=D.ranking;
+ $('rkc').textContent=`${K.length}명`;
+ $('rk1').textContent=`단톡방 참여 본캐 ${K.length}명 · 상위 15명 구분선 · 홀 비중(TH÷19) 반영 · 마을 사진 기준으로 방타 평가 반영`;
+ $('rk2').textContent=`단톡방 참여 본캐 ${K.length}명 집계 · 부캐 제외 · 스탯은 ${D.rankingAsOf} Clash Insight 공개 프로필 기준 · TH·트로피는 ${sl(built)} clashflex 조회`;
+ $('src').textContent=`스탯 출처: Clash Insight 공개 프로필 (Army 진행률) · ${D.rankingAsOf} 조회 · TH·트로피는 clashflex 공개 데이터 · 미조회 항목은 임의로 채우지 않고 미조회로 둡니다.`;
+ const F=[['all','전체',()=>true],['top','상위 15',r=>r.top],['over','오버홀 주의',r=>r.over.length>0],['nobt','방타 미평가',r=>r.bt==null],['abs','불참',r=>r.absent]];
+ let cur='all';try{cur=sessionStorage.getItem('rf')||'all'}catch(e){}
+ const rl=r=>r==='대표'?'리더':r==='공동 대표'?'부리더':r==='장로'?'장로':'클랜원';
+ function draw(){
+  $('rf').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}<small>${K.filter(f[2]).length}</small></button>`).join('');
+  const fn=F.find(f=>f[0]===cur)[2],last=K.map(r=>r.top).lastIndexOf(true);let o='';
+  K.forEach((r,i)=>{if(fn(r)){const sub=Object.entries(r.sub).map(([k,v])=>`${k} ${v}%`).join(' · ');
+   o+=`<li><span class="n">${r.rank}</span><div class="who"><b>${E(r.name)}</b>${r.role==='대표'?'<span class="tag blk">대표</span>':''}<span class="tag">${rl(r.role)}</span><span class="tag">TH${r.th}</span>${r.top?'<span class="tag g">TOP15</span>':''}${r.absent?'<span class="tag o">불참</span>':''}${r.over.length?'<span class="tag o">오버홀 주의</span>':''}</div><div class="tot"><small>총점</small><b>${f1(r.total)}</b><small>방타 ${f1(r.btw)} 포함</small></div>
+   <p class="s">Army ${r.army}% (${E(r.maxed)} maxed) · ${E(sub)}</p><p class="s">${E(r.league||'Unranked')} · 트로피 ${nf(r.tr)} / 최고 ${r.best==null?'미조회':nf(r.best)}${r.note?' · '+E(r.note):''}</p>
+   <p class="k">자동 70점 ${f1(r.auto)} = 마을회관 ${f1(r.town)} + 영웅·유닛 ${f1(r.unit)} + 경쟁전 ${f1(r.comp)}</p><p class="k">방어타워 ${f1(r.btw)} = ${r.bt==null?'미평가':'평가 '+f1(r.bt)} × 홀 비중 ${r.th}/19</p>${r.over.length?`<p class="o">오버홀 사유: ${E(r.over.join(' · '))}</p>`:''}</li>`}
+   if(i===last&&cur==='all')o+=`<li class="cut">상위 15인 구분선 · 리그전 15인 기준</li>`});
+  $('rk').innerHTML=o||'<li class="empty">해당하는 클랜원이 없어요</li>';
+ }
+ $('rf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{sessionStorage.setItem('rf',cur)}catch(x){}draw()});
+ draw();
+}
+}
+</script>
+</body>
+</html>

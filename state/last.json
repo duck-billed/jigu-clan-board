@@ -1,0 +1,930 @@
+{
+ "fp": "753514076633685707723a7ae5a592d9da4a03eec9d7d569e52988d4636d1496",
+ "seenKey": "20261222T084619.000Z|#CGPGYG8G",
+ "seen": {},
+ "history": [
+  {
+   "key": "seed-2026-12-22",
+   "label": "12월 22일 클랜전",
+   "endTime": "20261222T074619.000Z",
+   "estimated": false,
+   "absent": [
+    {
+     "name": "모구리",
+     "tag": "#PVUQCP020"
+    },
+    {
+     "name": "동네형",
+     "tag": null
+    },
+    {
+     "name": "wow",
+     "tag": "#YQ9G9YLCY"
+    },
+    {
+     "name": "와호",
+     "tag": "#QCYP9RLJ0"
+    },
+    {
+     "name": "이터컨",
+     "tag": "#8QCYYUUC"
+    },
+    {
+     "name": "칸예웨스트",
+     "tag": "#Y9QGRL8JG"
+    }
+   ]
+  }
+ ],
+ "lastWar": {
+  "state": "preparation",
+  "teamSize": 40,
+  "attacksPerMember": 2,
+  "preparationStartTime": "20261222T084619.000Z",
+  "startTime": "20261223T074619.000Z",
+  "endTime": "20261224T074619.000Z",
+  "clan": {
+   "tag": "#2CGCP0L8V",
+   "name": "지구",
+   "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HJ7RkGIXIA66rur7UnwtDVDOJ0SWLow_iBl3B02piPQ.png",
+   "clanLevel": 12,
+   "totalAttacks": 0,
+   "stars": 0,
+   "destructionPercentage": 0.0,
+   "members": [
+    {
+     "tag": "#982L8P9Q8",
+     "name": "달팽이",
+     "townhallLevel": 19,
+     "mapPosition": 1,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#PVUQCP020",
+     "name": "모구리",
+     "townhallLevel": 18,
+     "mapPosition": 2,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#20GY0J2UC",
+     "name": "중기",
+     "townhallLevel": 18,
+     "mapPosition": 3,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#JPJ2CPPJ",
+     "name": "오리너구리",
+     "townhallLevel": 17,
+     "mapPosition": 4,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GU9PPQPVV",
+     "name": "슈퍼짱짱볼펜",
+     "townhallLevel": 18,
+     "mapPosition": 5,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R09CUY2UU",
+     "name": "보름지구",
+     "townhallLevel": 16,
+     "mapPosition": 6,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QV2V9L99R",
+     "name": "벌꿀오소리",
+     "townhallLevel": 16,
+     "mapPosition": 7,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GVL8GQQV2",
+     "name": "guipokYK",
+     "townhallLevel": 16,
+     "mapPosition": 8,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G9PR2QUJP",
+     "name": "개미",
+     "townhallLevel": 16,
+     "mapPosition": 9,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R0J8Q9RQ2",
+     "name": "수자매아빠",
+     "townhallLevel": 15,
+     "mapPosition": 10,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G0VG2P088",
+     "name": "개미2",
+     "townhallLevel": 15,
+     "mapPosition": 11,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#990JVJYC",
+     "name": "[독도]blackpink❤️",
+     "townhallLevel": 15,
+     "mapPosition": 12,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#PU99JRLG",
+     "name": "예절이",
+     "townhallLevel": 15,
+     "mapPosition": 13,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GQV08YPGG",
+     "name": "성영하",
+     "townhallLevel": 15,
+     "mapPosition": 14,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#PLGGGQQ8Y",
+     "name": "한국신",
+     "townhallLevel": 15,
+     "mapPosition": 15,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#Y9V09YYVC",
+     "name": "asdfghjkl",
+     "townhallLevel": 15,
+     "mapPosition": 16,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#8QVU9RGPG",
+     "name": "백호납시오",
+     "townhallLevel": 14,
+     "mapPosition": 17,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#LGLJQU8L2",
+     "name": "[독도]최강기아❤️❤️",
+     "townhallLevel": 14,
+     "mapPosition": 18,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G9VV2GLRY",
+     "name": "개미3",
+     "townhallLevel": 14,
+     "mapPosition": 19,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GJC0YLJYQ",
+     "name": "SooNa",
+     "townhallLevel": 14,
+     "mapPosition": 20,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#LVVLQVGYR",
+     "name": "운빨전사",
+     "townhallLevel": 14,
+     "mapPosition": 21,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#90J280ULJ",
+     "name": "희성",
+     "townhallLevel": 14,
+     "mapPosition": 22,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GGCRJ00VJ",
+     "name": "GT",
+     "townhallLevel": 15,
+     "mapPosition": 23,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GUCJJ2G2G",
+     "name": "BLACK",
+     "townhallLevel": 13,
+     "mapPosition": 24,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G89P2QQGU",
+     "name": "초록개구리",
+     "townhallLevel": 13,
+     "mapPosition": 25,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#LUUJ20P2",
+     "name": "송굥;)",
+     "townhallLevel": 14,
+     "mapPosition": 26,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#YQ9G9YLCY",
+     "name": "wow",
+     "townhallLevel": 13,
+     "mapPosition": 27,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QQYQLPV8G",
+     "name": "[K.Z]핑클",
+     "townhallLevel": 13,
+     "mapPosition": 28,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QCYP9RLJ0",
+     "name": "와호",
+     "townhallLevel": 13,
+     "mapPosition": 29,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R222CLGQG",
+     "name": "클라우드",
+     "townhallLevel": 14,
+     "mapPosition": 30,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#8QCYYUUC",
+     "name": "이터컨",
+     "townhallLevel": 13,
+     "mapPosition": 31,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QQ2828YPG",
+     "name": "필조",
+     "townhallLevel": 13,
+     "mapPosition": 32,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R28VCRGQG",
+     "name": "Nicks",
+     "townhallLevel": 13,
+     "mapPosition": 33,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#2208VGU9L",
+     "name": "「인천」구리",
+     "townhallLevel": 12,
+     "mapPosition": 34,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#Y9QGRL8JG",
+     "name": "칸예웨스트",
+     "townhallLevel": 12,
+     "mapPosition": 35,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GUY80LJYV",
+     "name": "개미4",
+     "townhallLevel": 12,
+     "mapPosition": 36,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R9Q8YC9CJ",
+     "name": "Ellis",
+     "townhallLevel": 13,
+     "mapPosition": 37,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R02YGJ2PC",
+     "name": "guipokYG",
+     "townhallLevel": 11,
+     "mapPosition": 38,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R2P2GV8C0",
+     "name": "슈퍼짱짱샤프",
+     "townhallLevel": 11,
+     "mapPosition": 39,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GU992LL02",
+     "name": "빨간개구리",
+     "townhallLevel": 10,
+     "mapPosition": 40,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    }
+   ]
+  },
+  "opponent": {
+   "tag": "#CGPGYG8G",
+   "name": "بدخشان کلن",
+   "badgeUrl": "https://api-assets.clashofclans.com/badges/200/pZVNGnp17w0_ErJ7tZX_82AmtnBzA2zKCeihWO1q8k0.png",
+   "clanLevel": 22,
+   "totalAttacks": 0,
+   "stars": 0,
+   "destructionPercentage": 0.0,
+   "members": [
+    {
+     "tag": "#2JVPC28GR",
+     "name": "seyawash",
+     "townhallLevel": 19,
+     "mapPosition": 1,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#YLGJ2PC80",
+     "name": "NO BO DY",
+     "townhallLevel": 19,
+     "mapPosition": 2,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#228GCGL8Q",
+     "name": "yasar khan",
+     "townhallLevel": 19,
+     "mapPosition": 3,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#LC9QPQC8Q",
+     "name": "Badakhshan",
+     "townhallLevel": 18,
+     "mapPosition": 4,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#PCU0PV8J0",
+     "name": "farshid",
+     "townhallLevel": 18,
+     "mapPosition": 5,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GQYYR228Q",
+     "name": "VENGEANCE",
+     "townhallLevel": 17,
+     "mapPosition": 6,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QVUCLGCQG",
+     "name": "Amir",
+     "townhallLevel": 16,
+     "mapPosition": 7,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#LY9V9C9YY",
+     "name": "EMPRATOR",
+     "townhallLevel": 16,
+     "mapPosition": 8,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#LR2YU2Q8U",
+     "name": "Matin.syf",
+     "townhallLevel": 15,
+     "mapPosition": 9,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#9QLU8P2VV",
+     "name": "☠️ L U F F Y ☠️",
+     "townhallLevel": 15,
+     "mapPosition": 10,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R2YRCRPG8",
+     "name": "Alpha",
+     "townhallLevel": 15,
+     "mapPosition": 11,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G0V2G9RQ2",
+     "name": "◥ ツ الجلادツ ◤",
+     "townhallLevel": 14,
+     "mapPosition": 12,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#YLQR0PLP2",
+     "name": "Farshad",
+     "townhallLevel": 14,
+     "mapPosition": 13,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GC8YQYUGJ",
+     "name": "fatme",
+     "townhallLevel": 14,
+     "mapPosition": 14,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GG9Y88888",
+     "name": "tena",
+     "townhallLevel": 14,
+     "mapPosition": 15,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G9QQRYQLG",
+     "name": "☬EMPIRE☬",
+     "townhallLevel": 14,
+     "mapPosition": 16,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QGVVV2VPL",
+     "name": "hadi",
+     "townhallLevel": 14,
+     "mapPosition": 17,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QYGPQ9J2C",
+     "name": "Ali",
+     "townhallLevel": 14,
+     "mapPosition": 18,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R29VCQQRU",
+     "name": "Azad",
+     "townhallLevel": 14,
+     "mapPosition": 19,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#Q28G9CLGQ",
+     "name": "امیر127",
+     "townhallLevel": 14,
+     "mapPosition": 20,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GRP8VGG2C",
+     "name": "SuLtan",
+     "townhallLevel": 14,
+     "mapPosition": 21,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GLRCLQ2PP",
+     "name": "sepehrw",
+     "townhallLevel": 14,
+     "mapPosition": 22,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GULY2QU20",
+     "name": "GunMar",
+     "townhallLevel": 14,
+     "mapPosition": 23,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GCQQQL8GR",
+     "name": "<><><>",
+     "townhallLevel": 14,
+     "mapPosition": 24,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#YVCV20U8P",
+     "name": "ATA",
+     "townhallLevel": 14,
+     "mapPosition": 25,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#8L8P8Y0Q8",
+     "name": "saeed",
+     "townhallLevel": 14,
+     "mapPosition": 26,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GU0RYLJ8U",
+     "name": "Aria",
+     "townhallLevel": 14,
+     "mapPosition": 27,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GV288CYVG",
+     "name": "zahra",
+     "townhallLevel": 13,
+     "mapPosition": 28,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GQ0UUVQUP",
+     "name": "فیصل",
+     "townhallLevel": 13,
+     "mapPosition": 29,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GJGP9R022",
+     "name": "aj",
+     "townhallLevel": 13,
+     "mapPosition": 30,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QCQUYUU8P",
+     "name": "B D K",
+     "townhallLevel": 13,
+     "mapPosition": 31,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GQRP2VUG9",
+     "name": "salar",
+     "townhallLevel": 13,
+     "mapPosition": 32,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GYVCV80VQ",
+     "name": "AMINHMD",
+     "townhallLevel": 13,
+     "mapPosition": 33,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GPG9YGPPG",
+     "name": "Mªhdi",
+     "townhallLevel": 13,
+     "mapPosition": 34,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R08Y29QU0",
+     "name": "معراج",
+     "townhallLevel": 13,
+     "mapPosition": 35,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GYQ8LVQ20",
+     "name": "Mr. Bro",
+     "townhallLevel": 12,
+     "mapPosition": 36,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#GCCUGPU0L",
+     "name": "NARUTO",
+     "townhallLevel": 12,
+     "mapPosition": 37,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#QC0PR9920",
+     "name": "Silent killer",
+     "townhallLevel": 12,
+     "mapPosition": 38,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#R2PQQVL2R",
+     "name": "amin",
+     "townhallLevel": 12,
+     "mapPosition": 39,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    },
+    {
+     "tag": "#G2JCYR89C",
+     "name": "♤T.H LEADER♤",
+     "townhallLevel": 12,
+     "mapPosition": 40,
+     "attacks": [],
+     "opponentAttacks": 0,
+     "bestOpponentAttack": null
+    }
+   ]
+  }
+ },
+ "lastWarSeen": "20261223T071213.000Z",
+ "players": {
+  "#982L8P9Q8": {
+   "th": 19,
+   "tr": 284,
+   "best": 5877,
+   "at": "20261223T071213.000Z"
+  },
+  "#JPJ2CPPJ": {
+   "th": 17,
+   "tr": 0,
+   "best": 3257,
+   "at": "20261223T071213.000Z"
+  },
+  "#PVUQCP020": {
+   "th": 18,
+   "tr": 84,
+   "best": 4490,
+   "at": "20261223T071213.000Z"
+  },
+  "#R0J8Q9RQ2": {
+   "th": 15,
+   "tr": 0,
+   "best": 495,
+   "at": "20261223T071213.000Z"
+  },
+  "#GU9PPQPVV": {
+   "th": 18,
+   "tr": 44,
+   "best": 530,
+   "at": "20261223T071213.000Z"
+  },
+  "#GVL8GQQV2": {
+   "th": 16,
+   "tr": 63,
+   "best": 698,
+   "at": "20261223T071213.000Z"
+  },
+  "#20GY0J2UC": {
+   "th": 18,
+   "tr": 0,
+   "best": 3204,
+   "at": "20261223T071213.000Z"
+  },
+  "#QV2V9L99R": {
+   "th": 16,
+   "tr": 0,
+   "best": 5005,
+   "at": "20261223T071213.000Z"
+  },
+  "#PU99JRLG": {
+   "th": 15,
+   "tr": 0,
+   "best": 2453,
+   "at": "20261223T071213.000Z"
+  },
+  "#LVVLQVGYR": {
+   "th": 14,
+   "tr": 8,
+   "best": 2036,
+   "at": "20261223T071213.000Z"
+  },
+  "#G9PR2QUJP": {
+   "th": 16,
+   "tr": 0,
+   "best": 2931,
+   "at": "20261223T071213.000Z"
+  },
+  "#990JVJYC": {
+   "th": 15,
+   "tr": 21,
+   "best": 3345,
+   "at": "20261223T071213.000Z"
+  },
+  "#GQV08YPGG": {
+   "th": 15,
+   "tr": 112,
+   "best": 518,
+   "at": "20261223T071213.000Z"
+  },
+  "#PLGGGQQ8Y": {
+   "th": 15,
+   "tr": 26,
+   "best": 1899,
+   "at": "20261223T071213.000Z"
+  },
+  "#8QVU9RGPG": {
+   "th": 14,
+   "tr": 432,
+   "best": 2699,
+   "at": "20261223T071213.000Z"
+  },
+  "#R28VCRGQG": {
+   "th": 13,
+   "tr": 0,
+   "best": 427,
+   "at": "20261223T071213.000Z"
+  },
+  "#QQ2828YPG": {
+   "th": 13,
+   "tr": 0,
+   "best": 2251,
+   "at": "20261223T071213.000Z"
+  },
+  "#90J280ULJ": {
+   "th": 14,
+   "tr": 0,
+   "best": 1184,
+   "at": "20261223T071213.000Z"
+  },
+  "#9LLJQU9C8": {
+   "th": 14,
+   "tr": 52,
+   "best": 2318,
+   "at": "20261223T071213.000Z"
+  },
+  "#R222CLGQG": {
+   "th": 14,
+   "tr": 0,
+   "best": 388,
+   "at": "20261223T071213.000Z"
+  },
+  "#GUCJJ2G2G": {
+   "th": 13,
+   "tr": 0,
+   "best": 240,
+   "at": "20261223T071213.000Z"
+  },
+  "#2208VGU9L": {
+   "th": 12,
+   "tr": 0,
+   "best": 2534,
+   "at": "20261223T071213.000Z"
+  },
+  "#R09CUY2UU": {
+   "th": 16,
+   "tr": 433,
+   "best": 473,
+   "at": "20261223T071213.000Z"
+  }
+ }
+}
