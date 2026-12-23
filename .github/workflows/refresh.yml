@@ -1,0 +1,38 @@
+name: 게시판 갱신
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"   # 30분마다 (UTC 기준 매시 13분, 43분)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 데이터 받고 비교
+        env:
+          CLAN_OUT: docs/index.html
+        run: python3 build.py --autocommit
+      - name: 바뀐 게 있으면 커밋
+        run: |
+          if [ -z "$(git status --porcelain docs state)" ]; then
+            echo "바뀐 것 없음"
+            exit 0
+          fi
+          git config user.name "clan-board-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html state/last.json
+          git commit -m "게시판 갱신 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
