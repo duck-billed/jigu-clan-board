@@ -2,37 +2,88 @@ name: 게시판 갱신
 
 on:
   schedule:
-    - cron: "13,43 * * * *"   # 30분마다 (UTC 기준 매시 13분, 43분)
+    - cron: "3,13,23,33,43,53 * * * *"   # 10분마다 (UTC 기준 매시 3·13·23·33·43·53분)
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
-concurrency:
-  group: refresh
-  cancel-in-progress: false
-
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: refresh
+      cancel-in-progress: false
+    outputs:
+      free_at: ${{ steps.build.outputs.free_at }}
+      war_end: ${{ steps.build.outputs.war_end }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 데이터 받고 비교
+      - name: 데이터 받고 비교, 바뀌면 커밋
+        id: build
         env:
           CLAN_OUT: docs/index.html
-        run: python3 build.py --autocommit
-      - name: 바뀐 게 있으면 커밋
         run: |
-          if [ -z "$(git status --porcelain docs state)" ]; then
-            echo "바뀐 것 없음"
-            exit 0
-          fi
           git config user.name "clan-board-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/index.html state/last.json
-          git commit -m "게시판 갱신 $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          for try in 1 2 3; do
+            python3 build.py --autocommit
+            if [ -z "$(git status --porcelain docs state)" ]; then echo "바뀐 것 없음"; exit 0; fi
+            git add docs/index.html state/last.json
+            git commit -q -m "게시판 갱신 $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push; then exit 0; fi
+            echo "다른 실행과 겹쳐서 최신 상태에서 다시 만듦"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          exit 1
+
+  # 자유공격 시작(종료 8시간 전) 1분 전에 한 번 더 확인. 46분 안에 자유공격이 시작될 때만 돎.
+  prefree:
+    needs: refresh
+    if: needs.refresh.outputs.free_at != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: prefree-${{ needs.refresh.outputs.war_end }}
+      cancel-in-progress: false
+    steps:
+      - name: 자유공격 1분 전까지 기다리기
+        id: wait
+        env:
+          FREE_AT: ${{ needs.refresh.outputs.free_at }}
+        run: |
+          now=$(date +%s); left=$((FREE_AT - 60 - now))
+          if [ "$now" -ge "$FREE_AT" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "이미 자유공격 시작됨, 건너뜀"; exit 0; fi
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+          if [ "$left" -gt 0 ]; then echo "${left}초 기다림"; sleep "$left"; fi
+      - uses: actions/checkout@v4
+        if: steps.wait.outputs.go == 'yes'
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: steps.wait.outputs.go == 'yes'
+        with:
+          python-version: "3.12"
+      - name: 자유공격 1분 전 확인, 바뀌면 커밋
+        if: steps.wait.outputs.go == 'yes'
+        env:
+          CLAN_OUT: docs/index.html
+        run: |
+          git config user.name "clan-board-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3; do
+            python3 build.py --autocommit
+            if [ -z "$(git status --porcelain docs state)" ]; then echo "바뀐 것 없음"; exit 0; fi
+            git add docs/index.html state/last.json
+            git commit -q -m "자유공격 1분 전 확인 $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push; then exit 0; fi
+            echo "다른 실행과 겹쳐서 최신 상태에서 다시 만듦"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          exit 1
