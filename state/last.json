@@ -1,5 +1,5 @@
 {
- "fp": "3d70f594102904624aedd1b82aeb40d8ec3dcb1afaac6cda422ed04d65752ec8",
+ "fp": "c6f83bd8f4a1dece8422472831bc997b85b5a18a7e18014725a00133945d3219",
  "seenKey": "20261222T084619.000Z|#CGPGYG8G",
  "seen": {
   "6": "20261223T080817.000Z"
@@ -312,8 +312,15 @@
      "townhallLevel": 14,
      "mapPosition": 25,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#GCQQQL8GR",
+      "defenderTag": "#G89P2QQGU",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 12,
+      "duration": 143
+     }
     },
     {
      "tag": "#LUUJ20P2",
@@ -499,9 +506,9 @@
    "name": "بدخشان کلن",
    "badgeUrl": "https://api-assets.clashofclans.com/badges/200/pZVNGnp17w0_ErJ7tZX_82AmtnBzA2zKCeihWO1q8k0.png",
    "clanLevel": 22,
-   "totalAttacks": 10,
-   "stars": 28,
-   "destructionPercentage": 24.9,
+   "totalAttacks": 11,
+   "stars": 31,
+   "destructionPercentage": 27.4,
    "members": [
     {
      "tag": "#2JVPC28GR",
@@ -774,6 +781,13 @@
        "destructionPercentage": 100,
        "order": 10,
        "duration": 100
+      },
+      {
+       "defenderTag": "#G89P2QQGU",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 12,
+       "duration": 143
       }
      ],
      "opponentAttacks": 0,
@@ -949,7 +963,7 @@
    ]
   }
  },
- "lastWarSeen": "20261223T080817.000Z",
+ "lastWarSeen": "20261223T082518.000Z",
  "players": {
   "#982L8P9Q8": {
    "th": 19,
