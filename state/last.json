@@ -1,5 +1,5 @@
 {
- "fp": "f8ead3fdee42b97553e46e38f37f8df3465dc711a12577b194d356090dd9f9ab",
+ "fp": "67ac766518612e9bd732c6464396f4343ec0707a6fdae7ae80f5b31fbea8c0fd",
  "seenKey": "20261222T084619.000Z|#CGPGYG8G",
  "seen": {
   "6": "20261223T080817.000Z",
@@ -88,10 +88,47 @@
      "tag": "#Y9QGRL8JG"
     }
    ]
+  },
+  {
+   "key": "20261222T084619.000Z|#CGPGYG8G",
+   "label": "12월 24일 클랜전",
+   "endTime": "20261224T074619.000Z",
+   "estimated": false,
+   "absent": [
+    {
+     "name": "송굥;)",
+     "tag": "#LUUJ20P2"
+    },
+    {
+     "name": "wow",
+     "tag": "#YQ9G9YLCY"
+    },
+    {
+     "name": "와호",
+     "tag": "#QCYP9RLJ0"
+    },
+    {
+     "name": "이터컨",
+     "tag": "#8QCYYUUC"
+    },
+    {
+     "name": "칸예웨스트",
+     "tag": "#Y9QGRL8JG"
+    },
+    {
+     "name": "Ellis",
+     "tag": "#R9Q8YC9CJ"
+    }
+   ],
+   "viol": [],
+   "score": [
+    117,
+    112
+   ]
   }
  ],
  "lastWar": {
-  "state": "inWar",
+  "state": "warEnded",
   "teamSize": 40,
   "attacksPerMember": 2,
   "preparationStartTime": "20261222T084619.000Z",
@@ -2218,7 +2255,7 @@
    ]
   }
  },
- "lastWarSeen": "20261224T074502.000Z",
+ "lastWarSeen": "20261224T150840.000Z",
  "players": {
   "#982L8P9Q8": {
    "th": 19,
