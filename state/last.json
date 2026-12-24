@@ -1,5 +1,5 @@
 {
- "fp": "ee8f63cf7deed0e31d11ffecef3c9b1a0823069662c32b2aeda77cfb33583a60",
+ "fp": "0711e98e02b262e89e6fc5ff981c308906367e5469c74dee2974be045e75c3b8",
  "seenKey": "20261222T084619.000Z|#CGPGYG8G",
  "seen": {
   "6": "20261223T080817.000Z",
@@ -30,7 +30,11 @@
   "73": "20261223T210755.000Z",
   "74": "20261223T210755.000Z",
   "75": "20261223T210755.000Z",
-  "76": "20261223T210755.000Z"
+  "76": "20261223T210755.000Z",
+  "77": "20261224T012344.000Z",
+  "78": "20261224T012344.000Z",
+  "79": "20261224T012344.000Z",
+  "80": "20261224T012344.000Z"
  },
  "history": [
   {
@@ -78,9 +82,9 @@
    "name": "지구",
    "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HJ7RkGIXIA66rur7UnwtDVDOJ0SWLow_iBl3B02piPQ.png",
    "clanLevel": 12,
-   "totalAttacks": 29,
-   "stars": 67,
-   "destructionPercentage": 57.4,
+   "totalAttacks": 33,
+   "stars": 76,
+   "destructionPercentage": 67.08,
    "members": [
     {
      "tag": "#982L8P9Q8",
@@ -125,6 +129,13 @@
        "destructionPercentage": 81,
        "order": 32,
        "duration": 124
+      },
+      {
+       "defenderTag": "#LR2YU2Q8U",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 80,
+       "duration": 105
       }
      ],
      "opponentAttacks": 1,
@@ -750,7 +761,22 @@
      "name": "필조",
      "townhallLevel": 13,
      "mapPosition": 32,
-     "attacks": [],
+     "attacks": [
+      {
+       "defenderTag": "#GQRP2VUG9",
+       "stars": 1,
+       "destructionPercentage": 89,
+       "order": 77,
+       "duration": 124
+      },
+      {
+       "defenderTag": "#R08Y29QU0",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 78,
+       "duration": 125
+      }
+     ],
      "opponentAttacks": 1,
      "bestOpponentAttack": {
       "attackerTag": "#GQRP2VUG9",
@@ -797,7 +823,15 @@
      "name": "「인천」구리",
      "townhallLevel": 12,
      "mapPosition": 34,
-     "attacks": [],
+     "attacks": [
+      {
+       "defenderTag": "#GPG9YGPPG",
+       "stars": 2,
+       "destructionPercentage": 98,
+       "order": 79,
+       "duration": 163
+      }
+     ],
      "opponentAttacks": 1,
      "bestOpponentAttack": {
       "attackerTag": "#GPG9YGPPG",
@@ -1134,8 +1168,15 @@
      "townhallLevel": 15,
      "mapPosition": 9,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#PVUQCP020",
+      "defenderTag": "#LR2YU2Q8U",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 80,
+      "duration": 105
+     }
     },
     {
      "tag": "#9QLU8P2VV",
@@ -1628,8 +1669,15 @@
        "duration": 155
       }
      ],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#QQ2828YPG",
+      "defenderTag": "#GQRP2VUG9",
+      "stars": 1,
+      "destructionPercentage": 89,
+      "order": 77,
+      "duration": 124
+     }
     },
     {
      "tag": "#GYVCV80VQ",
@@ -1676,8 +1724,15 @@
        "duration": 72
       }
      ],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#2208VGU9L",
+      "defenderTag": "#GPG9YGPPG",
+      "stars": 2,
+      "destructionPercentage": 98,
+      "order": 79,
+      "duration": 163
+     }
     },
     {
      "tag": "#R08Y29QU0",
@@ -1700,8 +1755,15 @@
        "duration": 120
       }
      ],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#QQ2828YPG",
+      "defenderTag": "#R08Y29QU0",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 78,
+      "duration": 125
+     }
     },
     {
      "tag": "#GYQ8LVQ20",
@@ -1825,7 +1887,7 @@
    ]
   }
  },
- "lastWarSeen": "20261223T210755.000Z",
+ "lastWarSeen": "20261224T012344.000Z",
  "players": {
   "#982L8P9Q8": {
    "th": 19,
