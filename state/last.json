@@ -1,7 +1,9 @@
 {
- "fp": "1e276b878507a84d7f219d5e6c4688e60a9ea7ef3948cc9db6aef1063d89d01c",
+ "fp": "f7c046864221b1f3c33ac72447a473b695969d4cb462f8821c26e9180a71ff1a",
  "seenKey": "20261229T065921.000Z|#2RG92CRL0",
- "seen": {},
+ "seen": {
+  "1": "20261230T064951.000Z"
+ },
  "history": [
   {
    "key": "seed-2026-12-22",
@@ -74,7 +76,7 @@
   }
  ],
  "lastWar": {
-  "state": "preparation",
+  "state": "inWar",
   "teamSize": 35,
   "attacksPerMember": 2,
   "preparationStartTime": "20261229T065921.000Z",
@@ -85,9 +87,9 @@
    "name": "지구",
    "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HJ7RkGIXIA66rur7UnwtDVDOJ0SWLow_iBl3B02piPQ.png",
    "clanLevel": 12,
-   "totalAttacks": 0,
-   "stars": 0,
-   "destructionPercentage": 0.0,
+   "totalAttacks": 1,
+   "stars": 3,
+   "destructionPercentage": 2.86,
    "members": [
     {
      "tag": "#982L8P9Q8",
@@ -148,7 +150,15 @@
      "name": "보름지구",
      "townhallLevel": 16,
      "mapPosition": 7,
-     "attacks": [],
+     "attacks": [
+      {
+       "defenderTag": "#PUVQG0RG8",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 1,
+       "duration": 75
+      }
+     ],
      "opponentAttacks": 0,
      "bestOpponentAttack": null
     },
@@ -311,8 +321,15 @@
      "townhallLevel": 14,
      "mapPosition": 25,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#GC29V0QVR",
+      "defenderTag": "#R28VCRGQG",
+      "stars": 2,
+      "destructionPercentage": 91,
+      "order": 2,
+      "duration": 180
+     }
     },
     {
      "tag": "#QQYQLPV8G",
@@ -329,8 +346,15 @@
      "townhallLevel": 13,
      "mapPosition": 27,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#R0VLRURR8",
+      "defenderTag": "#2GGC20UL8",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 4,
+      "duration": 123
+     }
     },
     {
      "tag": "#R222CLGQG",
@@ -347,8 +371,15 @@
      "townhallLevel": 12,
      "mapPosition": 29,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#GC29V0QVR",
+      "defenderTag": "#2208VGU9L",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 3,
+      "duration": 133
+     }
     },
     {
      "tag": "#GUY80LJYV",
@@ -356,8 +387,15 @@
      "townhallLevel": 12,
      "mapPosition": 30,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#R0VLRURR8",
+      "defenderTag": "#GUY80LJYV",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 5,
+      "duration": 122
+     }
     },
     {
      "tag": "#R02YGJ2PC",
@@ -411,9 +449,9 @@
    "name": "Jai Shree Ram",
    "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
    "clanLevel": 11,
-   "totalAttacks": 0,
-   "stars": 0,
-   "destructionPercentage": 0.0,
+   "totalAttacks": 4,
+   "stars": 11,
+   "destructionPercentage": 11.17,
    "members": [
     {
      "tag": "#PCJV0RYCY",
@@ -475,8 +513,15 @@
      "townhallLevel": 15,
      "mapPosition": 7,
      "attacks": [],
-     "opponentAttacks": 0,
-     "bestOpponentAttack": null
+     "opponentAttacks": 1,
+     "bestOpponentAttack": {
+      "attackerTag": "#R09CUY2UU",
+      "defenderTag": "#PUVQG0RG8",
+      "stars": 3,
+      "destructionPercentage": 100,
+      "order": 1,
+      "duration": 75
+     }
     },
     {
      "tag": "#GRYVYUCCU",
@@ -636,7 +681,22 @@
      "name": "丨乙enitsu丨⚜️",
      "townhallLevel": 14,
      "mapPosition": 25,
-     "attacks": [],
+     "attacks": [
+      {
+       "defenderTag": "#R28VCRGQG",
+       "stars": 2,
+       "destructionPercentage": 91,
+       "order": 2,
+       "duration": 180
+      },
+      {
+       "defenderTag": "#2208VGU9L",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 3,
+       "duration": 133
+      }
+     ],
      "opponentAttacks": 0,
      "bestOpponentAttack": null
     },
@@ -690,7 +750,22 @@
      "name": "Attacker Aadi",
      "townhallLevel": 13,
      "mapPosition": 31,
-     "attacks": [],
+     "attacks": [
+      {
+       "defenderTag": "#2GGC20UL8",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 4,
+       "duration": 123
+      },
+      {
+       "defenderTag": "#GUY80LJYV",
+       "stars": 3,
+       "destructionPercentage": 100,
+       "order": 5,
+       "duration": 122
+      }
+     ],
      "opponentAttacks": 0,
      "bestOpponentAttack": null
     },
@@ -733,7 +808,7 @@
    ]
   }
  },
- "lastWarSeen": "20261230T001357.000Z",
+ "lastWarSeen": "20261230T064951.000Z",
  "players": {
   "#982L8P9Q8": {
    "th": 19,
