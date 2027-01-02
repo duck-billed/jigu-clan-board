@@ -1,5 +1,5 @@
 {
- "fp": "b3cbe72ac8297e131940b21a22997ed1d84f863f2786838fd8e1fe07c28e8677",
+ "fp": "ee293e2defee4d012d68a4d1fbf5bba71a7b90584bcf787e914da87114577291",
  "seenKey": "None|None",
  "seen": {},
  "history": [
@@ -93,7 +93,7 @@
  "lastWar": {
   "state": "notInWar"
  },
- "lastWarSeen": "20270101T182210.000Z",
+ "lastWarSeen": "20270102T122448.000Z",
  "players": {
   "#982L8P9Q8": {
    "th": 19,
